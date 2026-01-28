@@ -64,18 +64,19 @@ export function ImageUpload({ onImageLoad }: ImageUploadProps) {
   }, [processFile]);
 
   return (
-    <div className="flex flex-col items-center justify-center w-full h-full p-8 relative overflow-hidden">
+    <div className="flex flex-col items-center w-full h-full p-8 pt-12 relative overflow-y-auto">
       {/* Decorative background elements */}
       <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-gradient-radial from-accent/10 to-transparent rounded-full blur-3xl pointer-events-none animate-pulse-soft" />
       <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-gradient-radial from-purple/10 to-transparent rounded-full blur-3xl pointer-events-none animate-pulse-soft" style={{ animationDelay: '1s' }} />
 
       <div
         className={`
-          w-full max-w-2xl h-80 relative rounded-3xl
-          flex flex-col items-center justify-center cursor-pointer
+          w-full max-w-2xl relative rounded-3xl cursor-pointer
           transition-all duration-500 ease-smooth group
+          border-2 border-paper/20 hover:border-accent/50 bg-ink-light/90 backdrop-blur-xl
+          p-12
           ${isDragging
-            ? 'scale-[1.02]'
+            ? 'scale-[1.02] border-accent'
             : ''
           }
         `}
@@ -84,24 +85,7 @@ export function ImageUpload({ onImageLoad }: ImageUploadProps) {
         onDragLeave={handleDragLeave}
         onClick={() => document.getElementById('file-input')?.click()}
       >
-        {/* Animated gradient border */}
-        <div className={`
-          absolute inset-0 rounded-3xl p-[2px] overflow-hidden
-          ${isDragging ? 'opacity-100' : 'opacity-50 group-hover:opacity-100'}
-          transition-opacity duration-300
-        `}>
-          <div className="absolute inset-0 animated-gradient rounded-3xl" />
-        </div>
-
-        {/* Inner content area */}
-        <div className={`
-          absolute inset-[2px] rounded-[22px] bg-ink-light/90 backdrop-blur-xl
-          flex flex-col items-center justify-center
-          ${isDragging ? 'bg-accent/5' : ''}
-          transition-colors duration-300
-        `}>
-          {/* Shimmer overlay on hover */}
-          <div className="absolute inset-0 bg-gradient-shine bg-[length:200%_100%] opacity-0 group-hover:opacity-100 group-hover:animate-shimmer rounded-[22px] transition-opacity duration-300" />
+        <div className="flex flex-col items-center justify-center">
 
           <div className={`
             w-24 h-24 rounded-3xl flex items-center justify-center mb-6 relative
