@@ -263,7 +263,7 @@ export function LetterGenerator({
             className="flex-1 overflow-y-auto p-6 bg-white"
             dir="rtl"
           >
-            <pre className="whitespace-pre-wrap font-sans text-sm leading-relaxed">
+            <pre className="whitespace-pre-wrap font-sans text-sm leading-relaxed text-gray-900">
               {generatedLetter}
             </pre>
           </div>
